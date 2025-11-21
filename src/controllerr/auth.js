@@ -116,7 +116,7 @@ export const registerUser = async (req, res) => {
 
 export const loginUser = async (req, res) => {
   const { email, password } = req.body;
-  const JWTSECRET = process.env.JWT_SECRET || "secret";
+  const JWTSECRET =   "secret";
 
   if (!email || !password) {
     return res
@@ -172,7 +172,9 @@ export const loginUser = async (req, res) => {
     // Set token in cookie (optional)
     res.cookie("access_token", token, {
       httpOnly: true,
-      secure: true,
+      secure: false,
+      sameSite: "Lax",
+      path: "/api",
       maxAge: 7 * 24 * 60 * 60 * 1000,
     });
 
@@ -187,23 +189,25 @@ export const loginUser = async (req, res) => {
       .json({ error: "Internal server error", status: "error" });
   }
 };
-
 export const logOutUser = (req, res) => {
-  // Clear the access token cookie
   res.clearCookie("access_token", {
-    secure: true,
-    sameSite: "strict",
     httpOnly: true,
+    secure: process.env.NODE_ENV === 'production', // ← MATCH SET
+    sameSite: "Lax",
+    path: "/api",
+    // Remove domain unless using subdomains
   });
-  return res
-    .status(200)
-    .json({ message: "Logout successful", status: "success" });
+
+  return res.status(200).json({
+    message: "Logout successful",
+    status: "success",
+  });
 };
 
 export const forgotAdminPassword = async (req, res) => {
   try {
     const { email } = req.body;
-    const JWTSECRET = process.env.JWT_SECRET || "secret";
+    const JWTSECRET = "secret";
 
     if (!email) {
       return res.status(400).json({ error: "Email is required" });
@@ -227,7 +231,7 @@ export const forgotAdminPassword = async (req, res) => {
     });
 
     // 3. Create reset link
-    const resetLink = `${process.env.URL}/admin-reset-password/${resetToken}`;
+    const resetLink = `http://192.168.10.211:8081/admin-reset-password/${resetToken}`;
     const emailParameters = {
       email: adminUser.email,
       username: adminUser.username,
@@ -301,7 +305,9 @@ export const pinServiceStatus = async (req, res) => {
 
 export const verifyToken = async (req, res) => {
   const token = req.cookies.access_token;
-  const JWTSECRET = process.env.JWT_SECRET;
+
+  const JWTSECRET = "secret";  // ← ADD THIS
+
   if (!token) {
     return res.status(400).json({ error: "Token is required" });
   }

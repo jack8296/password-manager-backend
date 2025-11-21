@@ -1,0 +1,2 @@
+Server is running on port \\.\pipe\2570e4e3-666c-4921-8916-d5e90a4cf580
+Database connection successful!

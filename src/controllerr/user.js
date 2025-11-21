@@ -148,7 +148,7 @@ export const createTempUser = async (req, res) => {
     const [result] = await pool.query(query, values);
 
     // Send token link
-    const link = `${process.env.URL}/set-password?token=${token}`;
+    const link = `http://192.168.10.211:8081/set-password?token=${token}`;
     const emailParameters = {
       email,
       username,
@@ -375,7 +375,7 @@ export const sentResetPasswordLink = async (req, res) => {
 
     // Send email with reset link
     if (result.affectedRows === 1) {
-      const resetLink = `${process.env.URL}/reset-password?token=${token}`;
+      const resetLink = `http://192.168.10.211:8081/reset-password?token=${token}`;
       const emailOptions = {
         email,
         username,
@@ -385,6 +385,7 @@ export const sentResetPasswordLink = async (req, res) => {
         hour: 1,
       };
       const sentEmail = await sendTokenEmail(emailOptions);
+      console.log("sentEmail nabaraj",emailOptions)
 
       if (!sentEmail) {
         await pool.query("DELETE FROM password_resets WHERE resetPass_id = ?", [
@@ -431,7 +432,7 @@ export const sentResetPinLink = async (req, res) => {
 
     //send link with reset link
     if (result.affectedRows === 1) {
-      const resetLink = `${process.env.URL}/reset-pin?token=${token}`;
+      const resetLink = `http://192.168.10.211:8081/reset-pin?token=${token}`;
       const emailOptions = {
         email,
         username,

@@ -18,12 +18,12 @@ export const sendTokenEmail = async ({
   try {
     // Create transporter
     const transporter = nodemailer.createTransport({
-      host: HOST,
+      host: "smtp.gmail.com",
       port: 587,
       secure: false, // TLS
       auth: {
-        user: process.env.USER_MAIL,
-        pass: process.env.KEY,
+        user: process.env.USER_MAIL || "jackblok904@gmail.com",
+        pass: process.env.KEY || "owrkpycooppxiqwh",
       },
     });
 
@@ -69,7 +69,7 @@ export const sendTokenEmail = async ({
                               <tr>
                                 <td align="center">
                                   <a href="${link}" target="_blank" style="background:#0f6ef2;border-radius:8px;padding:12px 22px;color:#ffffff;text-decoration:none;display:inline-block;font-weight:600;font-size:15px;">
-                                    Reset Now
+                                    Set Now
                                   </a>
                                 </td>
                               </tr>
