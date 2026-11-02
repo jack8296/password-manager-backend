@@ -5,7 +5,68 @@ import bcrypt from "bcryptjs";
 import { sendTokenEmail } from "../helper/sendTokenEmail.js";
 export const getAllUsers = async (req, res) => {
   try {
-    const [allUsers] = await pool.query(`
+    const { page = 1, limit, username = "" } = req.query;
+
+    // Username search
+    const searchUsername = `%${username}%`;
+
+    // --------------------------------------------------
+    // 1. If limit is NOT provided → return all users
+    // --------------------------------------------------
+    if (!limit) {
+      const [users] = await pool.query(
+        `
+        SELECT 
+            ru.user_id AS id,
+            ru.username,
+            ru.email,
+            ru.created_at,
+            ru.updated_at,
+            ru.last_password_change,
+            r.role_id,
+            r.role_name,
+            'registered' AS type
+        FROM register_users ru
+        LEFT JOIN user_roles ur 
+            ON ru.user_id = ur.user_id
+        LEFT JOIN roles r 
+            ON ur.role_id = r.role_id
+        WHERE ru.username LIKE ?
+        ORDER BY ru.created_at DESC
+        `,
+        [searchUsername],
+      );
+
+      return res.status(200).json({
+        users,
+        pagination: null,
+      });
+    }
+
+    // --------------------------------------------------
+    // 2. If limit IS provided → pagination
+    // --------------------------------------------------
+
+    const currentPage = Math.max(parseInt(page) || 1, 1);
+    const currentLimit = Math.min(Math.max(parseInt(limit) || 10, 1), 100);
+
+    const offset = (currentPage - 1) * currentLimit;
+
+    // Get total users
+    const [countResult] = await pool.query(
+      `
+      SELECT COUNT(DISTINCT ru.user_id) AS total
+      FROM register_users ru
+      WHERE ru.username LIKE ?
+      `,
+      [searchUsername],
+    );
+
+    const total = countResult[0].total;
+
+    // Get paginated users
+    const [users] = await pool.query(
+      `
       SELECT 
           ru.user_id AS id,
           ru.username,
@@ -17,15 +78,36 @@ export const getAllUsers = async (req, res) => {
           r.role_name,
           'registered' AS type
       FROM register_users ru
-      LEFT JOIN user_roles ur ON ru.user_id = ur.user_id
-      LEFT JOIN roles r ON ur.role_id = r.role_id
-      ORDER BY created_at DESC
-    `);
+      LEFT JOIN user_roles ur 
+          ON ru.user_id = ur.user_id
+      LEFT JOIN roles r 
+          ON ur.role_id = r.role_id
+      WHERE ru.username LIKE ?
+      ORDER BY ru.created_at DESC
+      LIMIT ? OFFSET ?
+      `,
+      [searchUsername, currentLimit, offset],
+    );
 
-    return res.status(200).json({ users: allUsers });
+    const totalPages = Math.ceil(total / currentLimit);
+
+    return res.status(200).json({
+      users,
+      pagination: {
+        page: currentPage,
+        limit: currentLimit,
+        total,
+        totalPages,
+        hasNextPage: currentPage < totalPages,
+        hasPreviousPage: currentPage > 1,
+      },
+    });
   } catch (error) {
     console.error("Error fetching users:", error);
-    return res.status(500).json({ error: "Internal server error" });
+
+    return res.status(500).json({
+      error: "Internal server error",
+    });
   }
 };
 
@@ -72,7 +154,7 @@ export const deleteUser = async (req, res) => {
     // 1. Check if user exists
     const [userRows] = await pool.query(
       "SELECT u.user_id, r.role_name FROM register_users u JOIN user_roles ur ON u.user_id = ur.user_id JOIN roles r ON ur.role_id = r.role_id WHERE u.user_id = ?",
-      [id]
+      [id],
     );
 
     if (!userRows.length) {
@@ -91,7 +173,7 @@ export const deleteUser = async (req, res) => {
     // 3. Delete user
     const [result] = await pool.query(
       "DELETE FROM register_users WHERE user_id = ?",
-      [id]
+      [id],
     );
 
     if (result.affectedRows === 0) {
@@ -116,11 +198,11 @@ export const createTempUser = async (req, res) => {
     // Check if email already exists in permanent or temporary users
     const [existingUser] = await pool.query(
       "SELECT * FROM register_users WHERE email = ?",
-      [email]
+      [email],
     );
     const [existingTemp] = await pool.query(
       "SELECT * FROM temporary_users WHERE email = ?",
-      [email]
+      [email],
     );
     if (existingUser.length > 0 || existingTemp.length > 0) {
       return res.status(409).json({ error: "Email already in use" });
@@ -192,7 +274,7 @@ export const updatePasswordAndPin = async (req, res) => {
     //validation token
     const [rows] = await pool.query(
       "SELECT * FROM temporary_users WHERE token = ? AND token_expires_at > NOW()",
-      [token]
+      [token],
     );
     if (rows.length === 0) {
       return res.status(400).json({ error: "Invalid or expired token" });
@@ -205,14 +287,14 @@ export const updatePasswordAndPin = async (req, res) => {
     const [result] = await pool.query(
       `INSERT INTO register_users (username, email, master_password, pin_hash) 
        VALUES (?, ?, ?, ?)`,
-      [tempUser.username, tempUser.email, hashedPassword, hashPin]
+      [tempUser.username, tempUser.email, hashedPassword, hashPin],
     );
     if (result.affectedRows === 0) {
       return res.status(500).json({ error: "Failed to register user" });
     }
     const [resultOfuserroles] = await pool.query(
       "INSERT INTO user_roles (user_id, role_id) VALUES (?, ?)",
-      [result.insertId, tempUser.role_id]
+      [result.insertId, tempUser.role_id],
     );
 
     if (resultOfuserroles.affectedRows === 0) {
@@ -228,7 +310,7 @@ export const updatePasswordAndPin = async (req, res) => {
     } else {
       const [resultOfTempUser] = await pool.query(
         "DELETE FROM temporary_users WHERE temp_id = ?",
-        [tempUser.temp_id]
+        [tempUser.temp_id],
       );
       if (resultOfTempUser.affectedRows === 0) {
         await pool.query("DELETE FROM register_users WHERE user_id = ?", [
@@ -263,7 +345,7 @@ export const resetPassword = async (req, res) => {
   try {
     const [rows] = await pool.query(
       "SELECT * FROM password_resets WHERE token =? AND expires_at > NOW()",
-      [token]
+      [token],
     );
 
     if (rows.length === 0) {
@@ -274,7 +356,7 @@ export const resetPassword = async (req, res) => {
     // Check if user exists
     const [user] = await pool.query(
       "SELECT * FROM register_users WHERE email = ?",
-      [resetPassUser.email]
+      [resetPassUser.email],
     );
     if (user.length === 0) {
       return res.status(404).json({ error: "User not found" });
@@ -286,7 +368,7 @@ export const resetPassword = async (req, res) => {
     // Update password
     const [result] = await pool.query(
       "UPDATE register_users SET master_password = ? WHERE email = ?",
-      [hashedPassword, resetPassUser.email]
+      [hashedPassword, resetPassUser.email],
     );
     if (result.affectedRows === 1) {
       await pool.query("DELETE FROM password_resets WHERE resetPass_id =? ", [
@@ -311,7 +393,7 @@ export const resetPin = async (req, res) => {
   try {
     const [rows] = await pool.query(
       "SELECT * FROM pin_reset WHERE token = ? AND expires_at > NOW()",
-      [token]
+      [token],
     );
 
     if (rows.length === 0) {
@@ -321,7 +403,7 @@ export const resetPin = async (req, res) => {
     // Check if user exists
     const [user] = await pool.query(
       "SELECT * FROM register_users WHERE email = ?",
-      [resetPinUser.email]
+      [resetPinUser.email],
     );
     if (user.length === 0) {
       return res.status(404).json({ error: "User not found" });
@@ -333,7 +415,7 @@ export const resetPin = async (req, res) => {
     // Update PIN
     const [result] = await pool.query(
       "UPDATE register_users SET pin_hash = ? WHERE email = ?",
-      [hashPin, resetPinUser.email]
+      [hashPin, resetPinUser.email],
     );
     if (result.affectedRows === 1) {
       await pool.query("DELETE FROM pin_reset WHERE resetPin_id = ?", [
@@ -358,7 +440,7 @@ export const sentResetPasswordLink = async (req, res) => {
     // Check if user exists
     const [user] = await pool.query(
       "SELECT * FROM register_users WHERE email = ?",
-      [email]
+      [email],
     );
     if (user.length === 0) {
       return res.status(404).json({ error: "User not found" });
@@ -370,7 +452,7 @@ export const sentResetPasswordLink = async (req, res) => {
 
     const [result] = await pool.query(
       "INSERT INTO password_resets (email, token, expires_at) VALUES (?, ?, ?)",
-      [email, token, expiresAt]
+      [email, token, expiresAt],
     );
 
     // Send email with reset link
@@ -385,7 +467,7 @@ export const sentResetPasswordLink = async (req, res) => {
         hour: 1,
       };
       const sentEmail = await sendTokenEmail(emailOptions);
-      console.log("sentEmail nabaraj",emailOptions)
+      console.log("sentEmail nabaraj", emailOptions);
 
       if (!sentEmail) {
         await pool.query("DELETE FROM password_resets WHERE resetPass_id = ?", [
@@ -418,7 +500,7 @@ export const sentResetPinLink = async (req, res) => {
   try {
     const [user] = await pool.query(
       "SELECT * FROM register_users WHERE email = ?",
-      [email]
+      [email],
     );
     if (user.length === 0) {
       return res.status(400).json({ error: "User not found" });
@@ -427,7 +509,7 @@ export const sentResetPinLink = async (req, res) => {
     const expiresAt = new Date(Date.now() + 3600000);
     const [result] = await pool.query(
       "INSERT INTO pin_reset (email, token, expires_at) VALUES (?, ?, ?)",
-      [email, token, expiresAt]
+      [email, token, expiresAt],
     );
 
     //send link with reset link
@@ -469,7 +551,7 @@ export const deleteTempUser = async (req, res) => {
     // 1. Check if user exists
     const [userRows] = await pool.query(
       "SELECT * FROM temporary_users WHERE temp_id = ?",
-      [id]
+      [id],
     );
     if (!userRows.length) {
       return res.status(404).json({ error: "User not found" });
@@ -489,7 +571,7 @@ export const deleteTempUser = async (req, res) => {
 export const getUserCounts = async (req, res) => {
   try {
     const [rows] = await pool.query(`
-      SELECT r.role_name AS title, COUNT(*) AS number
+      SELECT r.role_id  AS id,   r.role_name AS title, COUNT(*) AS number, r.role_name AS type
       FROM register_users u
       JOIN user_roles ur ON u.user_id = ur.user_id
       JOIN roles r ON ur.role_id = r.role_id
@@ -500,7 +582,10 @@ export const getUserCounts = async (req, res) => {
     const total = rows.reduce((sum, role) => sum + role.number, 0);
 
     // put total at the beginning
-    const result = [{ title: "total", number: total }, ...rows];
+    const result = [
+      { id: 3, title: "TOTAL", number: total, type: "TOTAL" },
+      ...rows,
+    ];
 
     res.json(result);
   } catch (err) {
@@ -520,7 +605,7 @@ export const updateUser = async (req, res) => {
     // Check if user exists
     const [userRows] = await pool.query(
       "SELECT * FROM register_users WHERE user_id = ?",
-      [id]
+      [id],
     );
     if (userRows.length === 0) {
       return res.status(404).json({ error: "User not found" });
@@ -528,7 +613,7 @@ export const updateUser = async (req, res) => {
     // Check if email is already in use by another user
     const [emailRows] = await pool.query(
       "SELECT * FROM register_users WHERE email = ? AND user_id != ?",
-      [email, id]
+      [email, id],
     );
     if (emailRows.length > 0) {
       return res.status(409).json({ error: "Email already in use" });
@@ -537,7 +622,7 @@ export const updateUser = async (req, res) => {
     // Update user details
     const [result] = await pool.query(
       "UPDATE register_users SET username = ?, email = ?, updated_at = NOW() WHERE user_id = ?",
-      [username, email, id]
+      [username, email, id],
     );
     if (result.affectedRows === 0) {
       return res.status(500).json({ error: "Failed to update user" });
@@ -563,12 +648,13 @@ export const getUserById = async (req, res) => {
         JOIN user_roles ur ON u.user_id = ur.user_id
         JOIN roles r ON ur.role_id = r.role_id
         WHERE u.email = ?`,
-      [email]
+      [email],
     );
     if (userRows.length === 0) {
       return res.status(404).json({ error: "User not found" });
     }
-    res.status(200).json(userRows[0]);
+    const { master_password, ...rest } = userRows[0];
+    res.status(200).json(rest);
   } catch (error) {
     console.error("Error fetching user:", error);
     res.status(500).json({ error: "Internal server error" });

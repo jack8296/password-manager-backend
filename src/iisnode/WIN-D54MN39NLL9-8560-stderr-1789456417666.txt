@@ -1,4 +1,4 @@
-(node:5508) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+(node:8560) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
 (Use `node --trace-deprecation ...` to show where the warning was created)
 Error verifying token: TokenExpiredError: jwt expired
     at C:\inetpub\wwwroot\password-manager-backend\node_modules\jsonwebtoken\verify.js:190:21
@@ -11,7 +11,7 @@ Error verifying token: TokenExpiredError: jwt expired
     at handle (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\index.js:435:11)
     at Layer.handleRequest (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\lib\layer.js:152:17)
     at C:\inetpub\wwwroot\password-manager-backend\node_modules\router\index.js:295:15 {
-  expiredAt: 2025-11-16T09:04:16.000Z
+  expiredAt: 2026-09-15T06:57:34.000Z
 }
 Error verifying token: TokenExpiredError: jwt expired
     at C:\inetpub\wwwroot\password-manager-backend\node_modules\jsonwebtoken\verify.js:190:21
@@ -24,7 +24,7 @@ Error verifying token: TokenExpiredError: jwt expired
     at handle (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\index.js:435:11)
     at Layer.handleRequest (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\lib\layer.js:152:17)
     at C:\inetpub\wwwroot\password-manager-backend\node_modules\router\index.js:295:15 {
-  expiredAt: 2025-11-16T09:04:16.000Z
+  expiredAt: 2026-09-15T06:57:34.000Z
 }
 Error verifying token: TokenExpiredError: jwt expired
     at C:\inetpub\wwwroot\password-manager-backend\node_modules\jsonwebtoken\verify.js:190:21
@@ -37,7 +37,7 @@ Error verifying token: TokenExpiredError: jwt expired
     at handle (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\index.js:435:11)
     at Layer.handleRequest (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\lib\layer.js:152:17)
     at C:\inetpub\wwwroot\password-manager-backend\node_modules\router\index.js:295:15 {
-  expiredAt: 2025-11-16T09:04:16.000Z
+  expiredAt: 2026-09-14T08:58:20.000Z
 }
 Error verifying token: TokenExpiredError: jwt expired
     at C:\inetpub\wwwroot\password-manager-backend\node_modules\jsonwebtoken\verify.js:190:21
@@ -50,7 +50,7 @@ Error verifying token: TokenExpiredError: jwt expired
     at handle (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\index.js:435:11)
     at Layer.handleRequest (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\lib\layer.js:152:17)
     at C:\inetpub\wwwroot\password-manager-backend\node_modules\router\index.js:295:15 {
-  expiredAt: 2025-11-18T07:33:27.000Z
+  expiredAt: 2026-09-14T08:58:20.000Z
 }
 Error verifying token: TokenExpiredError: jwt expired
     at C:\inetpub\wwwroot\password-manager-backend\node_modules\jsonwebtoken\verify.js:190:21
@@ -63,7 +63,7 @@ Error verifying token: TokenExpiredError: jwt expired
     at handle (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\index.js:435:11)
     at Layer.handleRequest (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\lib\layer.js:152:17)
     at C:\inetpub\wwwroot\password-manager-backend\node_modules\router\index.js:295:15 {
-  expiredAt: 2025-11-18T07:33:27.000Z
+  expiredAt: 2026-09-14T10:44:37.000Z
 }
 Error verifying token: TokenExpiredError: jwt expired
     at C:\inetpub\wwwroot\password-manager-backend\node_modules\jsonwebtoken\verify.js:190:21
@@ -76,7 +76,7 @@ Error verifying token: TokenExpiredError: jwt expired
     at handle (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\index.js:435:11)
     at Layer.handleRequest (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\lib\layer.js:152:17)
     at C:\inetpub\wwwroot\password-manager-backend\node_modules\router\index.js:295:15 {
-  expiredAt: 2025-11-19T08:09:25.000Z
+  expiredAt: 2026-09-14T10:44:37.000Z
 }
 Error verifying token: TokenExpiredError: jwt expired
     at C:\inetpub\wwwroot\password-manager-backend\node_modules\jsonwebtoken\verify.js:190:21
@@ -89,7 +89,7 @@ Error verifying token: TokenExpiredError: jwt expired
     at handle (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\index.js:435:11)
     at Layer.handleRequest (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\lib\layer.js:152:17)
     at C:\inetpub\wwwroot\password-manager-backend\node_modules\router\index.js:295:15 {
-  expiredAt: 2025-11-19T08:09:25.000Z
+  expiredAt: 2026-09-14T08:58:20.000Z
 }
 Error verifying token: TokenExpiredError: jwt expired
     at C:\inetpub\wwwroot\password-manager-backend\node_modules\jsonwebtoken\verify.js:190:21
@@ -102,7 +102,7 @@ Error verifying token: TokenExpiredError: jwt expired
     at handle (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\index.js:435:11)
     at Layer.handleRequest (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\lib\layer.js:152:17)
     at C:\inetpub\wwwroot\password-manager-backend\node_modules\router\index.js:295:15 {
-  expiredAt: 2025-11-19T08:09:25.000Z
+  expiredAt: 2026-09-14T08:58:20.000Z
 }
 Error verifying token: TokenExpiredError: jwt expired
     at C:\inetpub\wwwroot\password-manager-backend\node_modules\jsonwebtoken\verify.js:190:21
@@ -115,7 +115,7 @@ Error verifying token: TokenExpiredError: jwt expired
     at handle (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\index.js:435:11)
     at Layer.handleRequest (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\lib\layer.js:152:17)
     at C:\inetpub\wwwroot\password-manager-backend\node_modules\router\index.js:295:15 {
-  expiredAt: 2025-11-19T08:09:25.000Z
+  expiredAt: 2026-09-14T08:58:20.000Z
 }
 Error verifying token: TokenExpiredError: jwt expired
     at C:\inetpub\wwwroot\password-manager-backend\node_modules\jsonwebtoken\verify.js:190:21
@@ -128,7 +128,7 @@ Error verifying token: TokenExpiredError: jwt expired
     at handle (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\index.js:435:11)
     at Layer.handleRequest (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\lib\layer.js:152:17)
     at C:\inetpub\wwwroot\password-manager-backend\node_modules\router\index.js:295:15 {
-  expiredAt: 2025-11-19T08:09:25.000Z
+  expiredAt: 2026-09-11T09:57:49.000Z
 }
 Error verifying token: TokenExpiredError: jwt expired
     at C:\inetpub\wwwroot\password-manager-backend\node_modules\jsonwebtoken\verify.js:190:21
@@ -141,5 +141,96 @@ Error verifying token: TokenExpiredError: jwt expired
     at handle (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\index.js:435:11)
     at Layer.handleRequest (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\lib\layer.js:152:17)
     at C:\inetpub\wwwroot\password-manager-backend\node_modules\router\index.js:295:15 {
-  expiredAt: 2025-11-19T08:09:25.000Z
+  expiredAt: 2026-09-15T07:44:32.000Z
+}
+Error verifying token: TokenExpiredError: jwt expired
+    at C:\inetpub\wwwroot\password-manager-backend\node_modules\jsonwebtoken\verify.js:190:21
+    at getSecret (C:\inetpub\wwwroot\password-manager-backend\node_modules\jsonwebtoken\verify.js:97:14)
+    at module.exports [as verify] (C:\inetpub\wwwroot\password-manager-backend\node_modules\jsonwebtoken\verify.js:101:10)
+    at verifyToken (file:///C:/inetpub/wwwroot/password-manager-backend/src/controllerr/auth.js:316:25)
+    at Layer.handleRequest (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\lib\layer.js:152:17)
+    at next (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\lib\route.js:157:13)
+    at Route.dispatch (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\lib\route.js:117:3)
+    at handle (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\index.js:435:11)
+    at Layer.handleRequest (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\lib\layer.js:152:17)
+    at C:\inetpub\wwwroot\password-manager-backend\node_modules\router\index.js:295:15 {
+  expiredAt: 2026-09-15T07:44:32.000Z
+}
+Error verifying token: TokenExpiredError: jwt expired
+    at C:\inetpub\wwwroot\password-manager-backend\node_modules\jsonwebtoken\verify.js:190:21
+    at getSecret (C:\inetpub\wwwroot\password-manager-backend\node_modules\jsonwebtoken\verify.js:97:14)
+    at module.exports [as verify] (C:\inetpub\wwwroot\password-manager-backend\node_modules\jsonwebtoken\verify.js:101:10)
+    at verifyToken (file:///C:/inetpub/wwwroot/password-manager-backend/src/controllerr/auth.js:316:25)
+    at Layer.handleRequest (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\lib\layer.js:152:17)
+    at next (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\lib\route.js:157:13)
+    at Route.dispatch (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\lib\route.js:117:3)
+    at handle (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\index.js:435:11)
+    at Layer.handleRequest (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\lib\layer.js:152:17)
+    at C:\inetpub\wwwroot\password-manager-backend\node_modules\router\index.js:295:15 {
+  expiredAt: 2026-09-14T04:17:35.000Z
+}
+Error verifying token: TokenExpiredError: jwt expired
+    at C:\inetpub\wwwroot\password-manager-backend\node_modules\jsonwebtoken\verify.js:190:21
+    at getSecret (C:\inetpub\wwwroot\password-manager-backend\node_modules\jsonwebtoken\verify.js:97:14)
+    at module.exports [as verify] (C:\inetpub\wwwroot\password-manager-backend\node_modules\jsonwebtoken\verify.js:101:10)
+    at verifyToken (file:///C:/inetpub/wwwroot/password-manager-backend/src/controllerr/auth.js:316:25)
+    at Layer.handleRequest (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\lib\layer.js:152:17)
+    at next (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\lib\route.js:157:13)
+    at Route.dispatch (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\lib\route.js:117:3)
+    at handle (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\index.js:435:11)
+    at Layer.handleRequest (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\lib\layer.js:152:17)
+    at C:\inetpub\wwwroot\password-manager-backend\node_modules\router\index.js:295:15 {
+  expiredAt: 2026-09-15T08:32:22.000Z
+}
+Error verifying token: TokenExpiredError: jwt expired
+    at C:\inetpub\wwwroot\password-manager-backend\node_modules\jsonwebtoken\verify.js:190:21
+    at getSecret (C:\inetpub\wwwroot\password-manager-backend\node_modules\jsonwebtoken\verify.js:97:14)
+    at module.exports [as verify] (C:\inetpub\wwwroot\password-manager-backend\node_modules\jsonwebtoken\verify.js:101:10)
+    at verifyToken (file:///C:/inetpub/wwwroot/password-manager-backend/src/controllerr/auth.js:316:25)
+    at Layer.handleRequest (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\lib\layer.js:152:17)
+    at next (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\lib\route.js:157:13)
+    at Route.dispatch (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\lib\route.js:117:3)
+    at handle (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\index.js:435:11)
+    at Layer.handleRequest (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\lib\layer.js:152:17)
+    at C:\inetpub\wwwroot\password-manager-backend\node_modules\router\index.js:295:15 {
+  expiredAt: 2026-09-15T08:32:22.000Z
+}
+Error verifying token: TokenExpiredError: jwt expired
+    at C:\inetpub\wwwroot\password-manager-backend\node_modules\jsonwebtoken\verify.js:190:21
+    at getSecret (C:\inetpub\wwwroot\password-manager-backend\node_modules\jsonwebtoken\verify.js:97:14)
+    at module.exports [as verify] (C:\inetpub\wwwroot\password-manager-backend\node_modules\jsonwebtoken\verify.js:101:10)
+    at verifyToken (file:///C:/inetpub/wwwroot/password-manager-backend/src/controllerr/auth.js:316:25)
+    at Layer.handleRequest (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\lib\layer.js:152:17)
+    at next (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\lib\route.js:157:13)
+    at Route.dispatch (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\lib\route.js:117:3)
+    at handle (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\index.js:435:11)
+    at Layer.handleRequest (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\lib\layer.js:152:17)
+    at C:\inetpub\wwwroot\password-manager-backend\node_modules\router\index.js:295:15 {
+  expiredAt: 2026-09-15T08:27:05.000Z
+}
+Error verifying token: TokenExpiredError: jwt expired
+    at C:\inetpub\wwwroot\password-manager-backend\node_modules\jsonwebtoken\verify.js:190:21
+    at getSecret (C:\inetpub\wwwroot\password-manager-backend\node_modules\jsonwebtoken\verify.js:97:14)
+    at module.exports [as verify] (C:\inetpub\wwwroot\password-manager-backend\node_modules\jsonwebtoken\verify.js:101:10)
+    at verifyToken (file:///C:/inetpub/wwwroot/password-manager-backend/src/controllerr/auth.js:316:25)
+    at Layer.handleRequest (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\lib\layer.js:152:17)
+    at next (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\lib\route.js:157:13)
+    at Route.dispatch (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\lib\route.js:117:3)
+    at handle (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\index.js:435:11)
+    at Layer.handleRequest (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\lib\layer.js:152:17)
+    at C:\inetpub\wwwroot\password-manager-backend\node_modules\router\index.js:295:15 {
+  expiredAt: 2026-09-15T08:27:05.000Z
+}
+Error verifying token: TokenExpiredError: jwt expired
+    at C:\inetpub\wwwroot\password-manager-backend\node_modules\jsonwebtoken\verify.js:190:21
+    at getSecret (C:\inetpub\wwwroot\password-manager-backend\node_modules\jsonwebtoken\verify.js:97:14)
+    at module.exports [as verify] (C:\inetpub\wwwroot\password-manager-backend\node_modules\jsonwebtoken\verify.js:101:10)
+    at verifyToken (file:///C:/inetpub/wwwroot/password-manager-backend/src/controllerr/auth.js:316:25)
+    at Layer.handleRequest (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\lib\layer.js:152:17)
+    at next (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\lib\route.js:157:13)
+    at Route.dispatch (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\lib\route.js:117:3)
+    at handle (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\index.js:435:11)
+    at Layer.handleRequest (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\lib\layer.js:152:17)
+    at C:\inetpub\wwwroot\password-manager-backend\node_modules\router\index.js:295:15 {
+  expiredAt: 2026-09-15T08:49:05.000Z
 }

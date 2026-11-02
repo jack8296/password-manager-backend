@@ -1,4 +1,4 @@
-(node:7572) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+(node:484) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
 (Use `node --trace-deprecation ...` to show where the warning was created)
 Error verifying token: TokenExpiredError: jwt expired
     at C:\inetpub\wwwroot\password-manager-backend\node_modules\jsonwebtoken\verify.js:190:21
@@ -11,7 +11,7 @@ Error verifying token: TokenExpiredError: jwt expired
     at handle (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\index.js:435:11)
     at Layer.handleRequest (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\lib\layer.js:152:17)
     at C:\inetpub\wwwroot\password-manager-backend\node_modules\router\index.js:295:15 {
-  expiredAt: 2025-11-19T09:10:21.000Z
+  expiredAt: 2026-09-15T10:06:10.000Z
 }
 Error verifying token: TokenExpiredError: jwt expired
     at C:\inetpub\wwwroot\password-manager-backend\node_modules\jsonwebtoken\verify.js:190:21
@@ -24,7 +24,7 @@ Error verifying token: TokenExpiredError: jwt expired
     at handle (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\index.js:435:11)
     at Layer.handleRequest (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\lib\layer.js:152:17)
     at C:\inetpub\wwwroot\password-manager-backend\node_modules\router\index.js:295:15 {
-  expiredAt: 2025-11-19T09:10:21.000Z
+  expiredAt: 2026-09-15T10:06:10.000Z
 }
 Error verifying token: TokenExpiredError: jwt expired
     at C:\inetpub\wwwroot\password-manager-backend\node_modules\jsonwebtoken\verify.js:190:21
@@ -37,7 +37,7 @@ Error verifying token: TokenExpiredError: jwt expired
     at handle (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\index.js:435:11)
     at Layer.handleRequest (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\lib\layer.js:152:17)
     at C:\inetpub\wwwroot\password-manager-backend\node_modules\router\index.js:295:15 {
-  expiredAt: 2025-11-19T08:26:11.000Z
+  expiredAt: 2026-09-15T10:07:20.000Z
 }
 Error verifying token: TokenExpiredError: jwt expired
     at C:\inetpub\wwwroot\password-manager-backend\node_modules\jsonwebtoken\verify.js:190:21
@@ -50,7 +50,7 @@ Error verifying token: TokenExpiredError: jwt expired
     at handle (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\index.js:435:11)
     at Layer.handleRequest (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\lib\layer.js:152:17)
     at C:\inetpub\wwwroot\password-manager-backend\node_modules\router\index.js:295:15 {
-  expiredAt: 2025-11-19T08:26:11.000Z
+  expiredAt: 2026-09-15T10:07:20.000Z
 }
 Error verifying token: TokenExpiredError: jwt expired
     at C:\inetpub\wwwroot\password-manager-backend\node_modules\jsonwebtoken\verify.js:190:21
@@ -63,7 +63,7 @@ Error verifying token: TokenExpiredError: jwt expired
     at handle (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\index.js:435:11)
     at Layer.handleRequest (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\lib\layer.js:152:17)
     at C:\inetpub\wwwroot\password-manager-backend\node_modules\router\index.js:295:15 {
-  expiredAt: 2025-11-19T06:37:18.000Z
+  expiredAt: 2026-09-15T09:33:21.000Z
 }
 Error verifying token: TokenExpiredError: jwt expired
     at C:\inetpub\wwwroot\password-manager-backend\node_modules\jsonwebtoken\verify.js:190:21
@@ -76,5 +76,5 @@ Error verifying token: TokenExpiredError: jwt expired
     at handle (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\index.js:435:11)
     at Layer.handleRequest (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\lib\layer.js:152:17)
     at C:\inetpub\wwwroot\password-manager-backend\node_modules\router\index.js:295:15 {
-  expiredAt: 2025-11-19T06:37:18.000Z
+  expiredAt: 2026-09-15T09:33:21.000Z
 }

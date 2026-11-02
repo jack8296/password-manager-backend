@@ -1,0 +1,67 @@
+Server is running on port \\.\pipe\81767c55-674e-445e-8da0-d4a1b417e93a
+Database connection successful!
+Email Info {
+  accepted: [ 'railokchandra2@gmail.com' ],
+  rejected: [],
+  ehlo: [
+    'SIZE 35882577',
+    '8BITMIME',
+    'AUTH LOGIN PLAIN XOAUTH2 PLAIN-CLIENTTOKEN OAUTHBEARER XOAUTH',
+    'ENHANCEDSTATUSCODES',
+    'PIPELINING',
+    'CHUNKING',
+    'SMTPUTF8'
+  ],
+  envelopeTime: 960,
+  messageTime: 774,
+  messageSize: 4825,
+  response: '250 2.0.0 OK  1789364656 a92af1059eb24-14365b8137fsm23518604c88.9 - gsmtp',
+  envelope: { from: 'undefined', to: [ 'railokchandra2@gmail.com' ] },
+  messageId: '<74c04c63-cf82-4287-8894-aa50798a76fb@undefined>'
+}
+sentEmail nabaraj {
+  email: 'railokchandra2@gmail.com',
+  username: 'Lokchandra Rai',
+  link: 'http://192.168.10.211:8081/reset-password?token=eac35a60a2f50f3afe6defc3da625c1180cd1547ea983aaac871b6a32341be39',
+  subject: 'Password Reset',
+  descrip: 'Click here to reset your password',
+  hour: 1
+}
+Email Info {
+  accepted: [ 'railokchandra2@gmail.com' ],
+  rejected: [],
+  ehlo: [
+    'SIZE 35882577',
+    '8BITMIME',
+    'AUTH LOGIN PLAIN XOAUTH2 PLAIN-CLIENTTOKEN OAUTHBEARER XOAUTH',
+    'ENHANCEDSTATUSCODES',
+    'PIPELINING',
+    'CHUNKING',
+    'SMTPUTF8'
+  ],
+  envelopeTime: 887,
+  messageTime: 740,
+  messageSize: 4807,
+  response: '250 2.0.0 OK  1789364660 a92af1059eb24-14365b348cbsm23588359c88.3 - gsmtp',
+  envelope: { from: 'undefined', to: [ 'railokchandra2@gmail.com' ] },
+  messageId: '<2c7ad18d-343a-4c0e-4fdd-3116a4c83ccf@undefined>'
+}
+Email Info {
+  accepted: [ 'ranasbbl01@gmail.com' ],
+  rejected: [],
+  ehlo: [
+    'SIZE 35882577',
+    '8BITMIME',
+    'AUTH LOGIN PLAIN XOAUTH2 PLAIN-CLIENTTOKEN OAUTHBEARER XOAUTH',
+    'ENHANCEDSTATUSCODES',
+    'PIPELINING',
+    'CHUNKING',
+    'SMTPUTF8'
+  ],
+  envelopeTime: 920,
+  messageTime: 900,
+  messageSize: 4901,
+  response: '250 2.0.0 OK  1789366409 5a478bee46e88-33ba4e95075sm24078822eec.11 - gsmtp',
+  envelope: { from: 'undefined', to: [ 'ranasbbl01@gmail.com' ] },
+  messageId: '<22da6932-170e-0cce-959e-c4293b3933ef@undefined>'
+}

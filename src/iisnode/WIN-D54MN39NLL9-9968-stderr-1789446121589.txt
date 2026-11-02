@@ -1,4 +1,4 @@
-(node:2864) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+(node:9968) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
 (Use `node --trace-deprecation ...` to show where the warning was created)
 Error verifying token: TokenExpiredError: jwt expired
     at C:\inetpub\wwwroot\password-manager-backend\node_modules\jsonwebtoken\verify.js:190:21
@@ -11,7 +11,7 @@ Error verifying token: TokenExpiredError: jwt expired
     at handle (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\index.js:435:11)
     at Layer.handleRequest (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\lib\layer.js:152:17)
     at C:\inetpub\wwwroot\password-manager-backend\node_modules\router\index.js:295:15 {
-  expiredAt: 2025-11-19T10:26:43.000Z
+  expiredAt: 2026-09-14T09:31:50.000Z
 }
 Error verifying token: TokenExpiredError: jwt expired
     at C:\inetpub\wwwroot\password-manager-backend\node_modules\jsonwebtoken\verify.js:190:21
@@ -24,7 +24,7 @@ Error verifying token: TokenExpiredError: jwt expired
     at handle (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\index.js:435:11)
     at Layer.handleRequest (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\lib\layer.js:152:17)
     at C:\inetpub\wwwroot\password-manager-backend\node_modules\router\index.js:295:15 {
-  expiredAt: 2025-11-19T10:26:43.000Z
+  expiredAt: 2026-09-14T09:31:50.000Z
 }
 Error verifying token: TokenExpiredError: jwt expired
     at C:\inetpub\wwwroot\password-manager-backend\node_modules\jsonwebtoken\verify.js:190:21
@@ -37,7 +37,7 @@ Error verifying token: TokenExpiredError: jwt expired
     at handle (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\index.js:435:11)
     at Layer.handleRequest (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\lib\layer.js:152:17)
     at C:\inetpub\wwwroot\password-manager-backend\node_modules\router\index.js:295:15 {
-  expiredAt: 2025-11-18T07:15:14.000Z
+  expiredAt: 2026-09-11T12:21:22.000Z
 }
 Error verifying token: TokenExpiredError: jwt expired
     at C:\inetpub\wwwroot\password-manager-backend\node_modules\jsonwebtoken\verify.js:190:21
@@ -50,5 +50,5 @@ Error verifying token: TokenExpiredError: jwt expired
     at handle (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\index.js:435:11)
     at Layer.handleRequest (C:\inetpub\wwwroot\password-manager-backend\node_modules\router\lib\layer.js:152:17)
     at C:\inetpub\wwwroot\password-manager-backend\node_modules\router\index.js:295:15 {
-  expiredAt: 2025-11-18T07:15:14.000Z
+  expiredAt: 2026-09-11T12:21:22.000Z
 }

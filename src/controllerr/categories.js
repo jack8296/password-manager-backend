@@ -2,7 +2,11 @@ import pool from "../db/database.js";
 
 export const getAllCategories = async (req, res) => {
   try {
-    const [categories] = await pool.query("SELECT * FROM categories");
+    const [categories] = await pool.query(`
+  SELECT *
+  FROM categories
+  ORDER BY created_at DESC
+`);
     res.status(200).json({ data: categories, status: "success" });
   } catch (error) {
     console.error("Error fetching categories:", error);
@@ -16,7 +20,7 @@ export const updateCategory = async (req, res) => {
   try {
     const [result] = await pool.query(
       "UPDATE categories SET name = ? WHERE category_id = ?",
-      [name, id]
+      [name, id],
     );
 
     if (result.affectedRows === 0) {
@@ -40,7 +44,7 @@ export const deleteCategory = async (req, res) => {
   try {
     const [result] = await pool.query(
       "DELETE FROM categories WHERE category_id = ?",
-      [id]
+      [id],
     );
 
     if (result.affectedRows === 0) {
@@ -64,7 +68,7 @@ export const createCategory = async (req, res) => {
   try {
     const [result] = await pool.query(
       "INSERT INTO categories (name,user_id) VALUES (?,?)",
-      [name, userId]
+      [name, userId],
     );
 
     res.status(201).json({

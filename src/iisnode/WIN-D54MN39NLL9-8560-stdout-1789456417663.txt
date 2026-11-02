@@ -1,0 +1,48 @@
+Server is running on port \\.\pipe\d5073a55-2ce6-4091-9e4c-8996b4d10a9e
+Database connection successful!
+Email Info {
+  accepted: [ 'indukalarai1234@gmail.com' ],
+  rejected: [],
+  ehlo: [
+    'SIZE 35882577',
+    '8BITMIME',
+    'AUTH LOGIN PLAIN XOAUTH2 PLAIN-CLIENTTOKEN OAUTHBEARER XOAUTH',
+    'ENHANCEDSTATUSCODES',
+    'PIPELINING',
+    'CHUNKING',
+    'SMTPUTF8'
+  ],
+  envelopeTime: 977,
+  messageTime: 845,
+  messageSize: 4826,
+  response: '250 2.0.0 OK  1789457273 5a478bee46e88-33ba4e51449sm27925922eec.5 - gsmtp',
+  envelope: { from: 'undefined', to: [ 'indukalarai1234@gmail.com' ] },
+  messageId: '<7d583779-b8e2-feea-fce5-19b719db58c5@undefined>'
+}
+sentEmail nabaraj {
+  email: 'indukalarai1234@gmail.com',
+  username: 'Indu Kala Rai',
+  link: 'http://192.168.10.211:8081/reset-password?token=bf3b375fc0affffda567d01e1db1de37f34cbcab4ea339048b11d47360a2c1df',
+  subject: 'Password Reset',
+  descrip: 'Click here to reset your password',
+  hour: 1
+}
+Email Info {
+  accepted: [ 'indukalarai1234@gmail.com' ],
+  rejected: [],
+  ehlo: [
+    'SIZE 35882577',
+    '8BITMIME',
+    'AUTH LOGIN PLAIN XOAUTH2 PLAIN-CLIENTTOKEN OAUTHBEARER XOAUTH',
+    'ENHANCEDSTATUSCODES',
+    'PIPELINING',
+    'CHUNKING',
+    'SMTPUTF8'
+  ],
+  envelopeTime: 960,
+  messageTime: 856,
+  messageSize: 4808,
+  response: '250 2.0.0 OK  1789457275 a92af1059eb24-1439110be78sm1827228c88.4 - gsmtp',
+  envelope: { from: 'undefined', to: [ 'indukalarai1234@gmail.com' ] },
+  messageId: '<bb949c0f-1d37-35cc-5687-f8d3c638acd3@undefined>'
+}

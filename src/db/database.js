@@ -1,9 +1,9 @@
 import mysql from "mysql2/promise";
 const pool = mysql.createPool({
   host: "localhost",
-  user: "root",
+  user: "password",
   password: "papa2055",
-  database: "password_manager",
+  database: "password_test",
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0,

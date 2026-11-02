@@ -49,7 +49,7 @@ export const registerUser = async (req, res) => {
     // Check if email already exists
     const [existing] = await pool.query(
       "SELECT email FROM register_users WHERE email = ?",
-      [email]
+      [email],
     );
     if (existing.length > 0) {
       return res
@@ -66,7 +66,7 @@ export const registerUser = async (req, res) => {
     // Get role_id for requested role
     const [roleRows] = await pool.query(
       "SELECT role_id FROM roles WHERE role_name = ?",
-      [role_name]
+      [role_name],
     );
     if (!roleRows || roleRows.length === 0) {
       return res
@@ -78,7 +78,7 @@ export const registerUser = async (req, res) => {
     // Get role_id for ADMIN assignment (first user_roles row)
     const [userRoleRows] = await pool.query(
       "SELECT * FROM user_roles WHERE role_id = ?",
-      [role_id]
+      [role_id],
     );
 
     const role_id_assign = userRoleRows[0]?.role_id;
@@ -93,7 +93,7 @@ export const registerUser = async (req, res) => {
     if (role_name === "ADMIN") {
       const [result] = await pool.query(
         "INSERT INTO register_users (username, email, master_password, pin_hash) VALUES (?, ?, ?, ?)",
-        values
+        values,
       );
       const assignRole =
         "INSERT INTO user_roles (user_id, role_id) VALUES (?, ?)";
@@ -116,7 +116,7 @@ export const registerUser = async (req, res) => {
 
 export const loginUser = async (req, res) => {
   const { email, password } = req.body;
-  const JWTSECRET =   "secret";
+  const JWTSECRET = "secret";
 
   if (!email || !password) {
     return res
@@ -138,7 +138,7 @@ export const loginUser = async (req, res) => {
    JOIN user_roles ur ON u.user_id = ur.user_id
    JOIN roles r ON ur.role_id = r.role_id
    WHERE u.email = ?`,
-      [email]
+      [email],
     );
 
     if (userRows.length === 0) {
@@ -166,9 +166,8 @@ export const loginUser = async (req, res) => {
       `${JWTSECRET}`,
       {
         expiresIn: "1h",
-      }
+      },
     );
-
     // Set token in cookie (optional)
     res.cookie("access_token", token, {
       httpOnly: true,
@@ -181,6 +180,7 @@ export const loginUser = async (req, res) => {
     return res.status(200).json({
       message: "Login successful",
       status: "success",
+      token,
     });
   } catch (error) {
     console.error("Error logging in user:", error);
@@ -192,7 +192,7 @@ export const loginUser = async (req, res) => {
 export const logOutUser = (req, res) => {
   res.clearCookie("access_token", {
     httpOnly: true,
-    secure: process.env.NODE_ENV === 'production', // ← MATCH SET
+    secure: process.env.NODE_ENV === "production", // ← MATCH SET
     sameSite: "Lax",
     path: "/api",
     // Remove domain unless using subdomains
@@ -216,7 +216,7 @@ export const forgotAdminPassword = async (req, res) => {
     // 1. Check if ADMIN exists
     const [userRows] = await pool.query(
       "SELECT u.user_id, u.username, u.email FROM register_users u JOIN user_roles ur ON u.user_id = ur.user_id JOIN roles r ON ur.role_id = r.role_id WHERE u.email = ? AND r.role_name = 'ADMIN'",
-      [email]
+      [email],
     );
 
     if (userRows.length === 0) {
@@ -268,7 +268,7 @@ export const pinServiceStatus = async (req, res) => {
     // Look up user by email
     const [rows] = await pool.query(
       "SELECT user_id, pin_hash FROM register_users WHERE email = ?",
-      [email]
+      [email],
     );
 
     if (rows.length === 0) {
@@ -305,8 +305,7 @@ export const pinServiceStatus = async (req, res) => {
 
 export const verifyToken = async (req, res) => {
   const token = req.cookies.access_token;
-
-  const JWTSECRET = "secret";  // ← ADD THIS
+  const JWTSECRET = "secret"; // ← ADD THIS
 
   if (!token) {
     return res.status(400).json({ error: "Token is required" });
@@ -350,7 +349,7 @@ export const updateCredentials = async (req, res) => {
       `SELECT user_id, master_password, pin_hash 
        FROM register_users 
        WHERE user_id = ?`,
-      [userId]
+      [userId],
     );
 
     if (userRows.length === 0) {
@@ -362,7 +361,7 @@ export const updateCredentials = async (req, res) => {
     // ✅ Block reuse of old password
     const isSamePassword = await bcrypt.compare(
       newPassword,
-      user.master_password
+      user.master_password,
     );
     if (isSamePassword) {
       return res
@@ -388,7 +387,7 @@ export const updateCredentials = async (req, res) => {
       `UPDATE register_users 
        SET master_password = ?, pin_hash = ?, last_password_change = NOW() 
        WHERE user_id = ?`,
-      [hashedPassword, hashedPin, user.user_id]
+      [hashedPassword, hashedPin, user.user_id],
     );
 
     return res
